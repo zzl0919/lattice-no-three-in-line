@@ -1,0 +1,99 @@
+import SATBridge
+import Std.Tactic.BVDecide.LRAT.Checker
+import Std.Tactic.BVDecide.LRAT.Parser
+
+namespace Grid.SlabUpper
+
+open Std.Sat
+
+def decode (n : Nat) : Point := ⟨n%8,n/8%8,n/64⟩
+def cell (side : Bool) (z r j : Nat) : Nat :=
+  if side then r+8*j+64*z else j+8*r+64*z
+def xyPoint (side : Bool) (z r j : Nat) : Point :=
+  if side then ⟨r,j,z⟩ else ⟨j,r,z⟩
+
+private theorem decode_cell (s : Bool) {z r j : Nat} (hr : r<8) (hj : j<8) :
+    decode (cell s z r j) = xyPoint s z r j := by
+  cases s <;> simp [decode,cell,xyPoint] <;> omega
+
+inductive Rule
+  | neg (a b c : Nat)
+  | pos (side : Bool) (z r skipped : Nat)
+
+def Rule.valid : Rule → Bool
+  | .neg a b c => decide (decode a ≠ decode b ∧ decode b ≠ decode c ∧ decode a ≠ decode c)
+      && collinear (decode a) (decode b) (decode c)
+  | .pos _ z r _ => z<4 && r<8
+
+def Rule.clause : Rule → CNF.Clause Nat
+  | .neg a b c => [(a,false),(b,false),(c,false)]
+  | .pos s z r skipped => ((List.range 8).filter (fun j => j != skipped)).map
+      (fun j => (cell s z r j,true))
+
+def assignment (ps : List Point) (i : Nat) : Bool := decide (decode i ∈ ps)
+
+private theorem find_free (ps : List Point) (box : ∀ p ∈ ps, inBox 8 8 4 p = true)
+    (side : Bool) (z r skipped : Nat) (p : Point) (hp : p ∈ row ps side z r)
+    (ne : p ≠ xyPoint side z r skipped) :
+    ∃ j, j < 8 ∧ j ≠ skipped ∧ p = xyPoint side z r j := by
+  have mem := List.mem_filter.mp hp
+  have first := List.mem_filter.mp mem.1
+  have hb := box p first.1
+  have he := beq_iff_eq.mp mem.2
+  have hz := beq_iff_eq.mp first.2
+  simp [inBox] at hb
+  cases p with
+  | mk x y h =>
+    cases side
+    · refine ⟨x.toNat, by simp at hb; omega, ?_, ?_⟩
+      · intro e; apply ne
+        simp [axis,xyPoint] at *; omega
+      · simp [axis,xyPoint] at *; omega
+    · refine ⟨y.toNat, by simp at hb; omega, ?_, ?_⟩
+      · intro e; apply ne
+        simp [axis,xyPoint] at *; omega
+      · simp [axis,xyPoint] at *; omega
+
+theorem rule_sound (ps : List Point) (nd : ps.Nodup)
+    (box : ∀ p ∈ ps, inBox 8 8 4 p = true) (clear : Clear ps) (len : ps.length=64)
+    (rule : Rule) (valid : rule.valid=true) : rule.clause.eval (assignment ps) = true := by
+  cases rule with
+  | neg a b c =>
+    simp only [Rule.valid,Bool.and_eq_true,decide_eq_true_eq] at valid
+    by_cases x : decode a ∈ ps
+    · by_cases y : decode b ∈ ps
+      · by_cases z : decode c ∈ ps
+        · have t := clear_members valid.1.1 valid.1.2.1 valid.1.2.2 ps clear x y z
+          simp [valid.2] at t
+        · simp [Rule.clause,CNF.Clause.eval,assignment,z]
+      · simp [Rule.clause,CNF.Clause.eval,assignment,y]
+    · simp [Rule.clause,CNF.Clause.eval,assignment,x]
+  | pos s z r skipped =>
+    simp only [Rule.valid,Bool.and_eq_true,decide_eq_true_eq] at valid
+    have llen := every_row_has_two ps box clear len s z r valid.1 valid.2
+    have sub : (row ps s z r).Sublist ps :=
+      List.filter_sublist.trans (List.filter_sublist (p:=fun p : Point => p.z == (z:Int)))
+    have rnodup := nd.sublist sub
+    have ex : ∃ p ∈ row ps s z r, p ≠ xyPoint s z r skipped := by
+      generalize row ps s z r = l at llen rnodup ⊢
+      cases l with
+      | nil => simp at llen
+      | cons a tail =>
+        cases tail with
+        | nil => simp at llen
+        | cons b rest =>
+          by_cases ha : a=xyPoint s z r skipped
+          · refine ⟨b,by simp,?_⟩
+            have nab : a≠b := List.rel_of_pairwise_cons rnodup (by simp)
+            exact fun h => nab (ha.trans h.symm)
+          · exact ⟨a,by simp,ha⟩
+    obtain ⟨p,hp,hne⟩ := ex
+    obtain ⟨j,hj,hn,he⟩ := find_free ps box s z r skipped p hp hne
+    have sat : assignment ps (cell s z r j)=true := by
+      simp [assignment,decode_cell s valid.2 hj,← he,sub.subset hp]
+    apply List.any_eq_true.mpr
+    exact ⟨(cell s z r j,true), List.mem_map.mpr ⟨j,List.mem_filter.mpr
+      ⟨List.mem_range.mpr hj, by simpa using hn⟩,rfl⟩, by simpa using sat⟩
+
+end Grid.SlabUpper
+

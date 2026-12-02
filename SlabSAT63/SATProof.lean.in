@@ -1,0 +1,66 @@
+import SATRules
+import Lean.Elab.Tactic.BVDecide.Frontend.LRAT
+
+open Lean Elab Term
+open Std.Sat
+open Std.Tactic.BVDecide
+
+namespace Grid.SlabUpper
+
+private def parseRule (line : String) : Rule :=
+  match line.trim.splitOn " " with
+  | ["n",a,b,c] => .neg a.toNat! b.toNat! c.toNat!
+  | ["p",s,z,r,i] => .pos (s=="1") z.toNat! r.toNat! i.toNat!
+  | _ => .neg 0 0 0
+
+def rules63 : List Rule :=
+  ((include_str "full3.rules").splitOn "\n").map parseRule
+
+private def formula : CNF Nat := rules63.map Rule.clause
+
+elab "slabLRAT" : term => do
+  let file : System.FilePath := ← getFileName
+  let p := file.parent.getD "." / "full3.lrat"
+  let txt ← Lean.Elab.Tactic.BVDecide.Frontend.LratCert.ofFile p true
+  return mkStrLit txt
+
+private def certificate : String := slabLRAT
+
+private def check (cert : String) (cnf : CNF Nat) : Bool :=
+  match LRAT.parseLRATProof cert.toUTF8 with
+  | .ok data => LRAT.check data cnf
+  | .error _ => false
+
+private theorem check_sound (cert : String) (cnf : CNF Nat) (ok : check cert cnf = true) :
+    cnf.Unsat := by
+  unfold check at ok
+  cases h : LRAT.parseLRATProof cert.toUTF8 with
+  | error _ => simp [h] at ok
+  | ok data =>
+    simp [h] at ok
+    exact LRAT.check_sound data cnf ok
+
+private theorem proof_checked : check certificate formula = true := by native_decide
+
+private theorem unsat : formula.Unsat := check_sound certificate formula proof_checked
+
+private theorem valid : rules63.all Rule.valid = true := by native_decide
+
+theorem slab_upper_63 {k : Nat} (config : HasConfiguration 8 8 4 k) : k ≤ 63 := by
+  have lim := box_upper_64 config
+  by_cases exact64 : k=64
+  · subst k
+    obtain ⟨ps,len,nd,box,clear⟩ := config
+    have satisfies : formula.eval (assignment ps) = true := by
+      apply List.all_eq_true.mpr
+      intro c hc
+      obtain ⟨r,hr,rfl⟩ := List.mem_map.mp hc
+      exact rule_sound ps nd box clear len r (List.all_eq_true.mp valid r hr)
+    have falseValue := unsat (assignment ps)
+    simp [satisfies] at falseValue
+  · omega
+
+#print axioms slab_upper_63
+
+end Grid.SlabUpper
+

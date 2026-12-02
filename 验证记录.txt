@@ -1,0 +1,230 @@
+Finite lattice no-three-in-line computations. Verification on 3 December 2026 (UTC+8).
+
+Lean 4.19.0
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+
+Cube12.lean  sha256=85269afacd4254f5afd8899153fe9a8d9a59ab9bb968130095b1ee043e4d54f3
+'Grid.cube12_has_194' depends on axioms: [propext, Quot.sound]
+PASS  78.2s
+
+Cube8Lower94.lean  sha256=a22d091e0cf56b04cc21749d6ee85d36dd01ee66565617461ea7e2add72a0990
+'Grid.cube8_has_94' depends on axioms: [propext, Quot.sound]
+PASS  18.7s
+
+FullCube12.lean  sha256=19812d6683e6deffdbea6604213f1986c78535f80b95aa4a6879b43665993127
+'FullCube12.exact_and_unique' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'FullCube12.unrestricted_maximum_breaks_symmetry' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Quot.sound]
+'FullCube12.exact_for_all_isometries' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+PASS  34.4s
+
+LayerAudit.lean  sha256=774039a61ec939cd1ef5469a96871a4a7a936e913b5c99ccbf12aacf5c579231
+'EightLayers.eight_layer_certificate' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'EightLayers.height_certificate' depends on axioms: [propext]
+PASS  34.4s
+
+LineCriterion.lean  sha256=15eefebb2d8500750a839e4d63d3b4d2d01c67971ae98f49c7dd971a8cbda4e8
+'LineCriterion.minors_iff_rational_multiple' depends on axioms: [propext, Quot.sound]
+'LineCriterion.distinct_heights' depends on axioms: [propext, Quot.sound]
+PASS  0.6s
+
+Slab60.lean  sha256=2bc1beaf3a8e30a6180476ca6d436a3cde0a32bd2dbbece143895c213b8117a9
+'Grid.box8_8_4_has_60' depends on axioms: [propext, Quot.sound]
+PASS  7.8s
+
+SlabUpper.lean  sha256=6d8f75b8d267dff21294452f931d8c12f29dbd11da1e7e1d72008e1575c7b1d3
+'Grid.SlabUpper.box_upper_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.SlabUpper.configuration_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.SlabUpper.cross_layer_iff' depends on axioms: [propext, Quot.sound]
+'Grid.SlabUpper.upper_of_cases_excluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  1.7s
+
+Symmetry194.lean  sha256=f644a132df0cfa511eb69bcedcabab56537069d44ba92b5cba83dbebb0077294
+'Symmetry194.witness_size' depends on axioms: [propext]
+'Symmetry194.distinct_transformations' depends on axioms: [propext, Quot.sound]
+'Symmetry194.stabilizer_exact' depends on axioms: [propext, Quot.sound]
+'Symmetry194.stabilizer_order' depends on axioms: [propext, Quot.sound]
+PASS  17.8s
+
+WitnessIdentity.lean  sha256=3abd6c855e526ae6784b6235f89242543efd31826cb41bd5261a6a7d088ec1f9
+'WitnessIdentity.same_points' depends on axioms: [propext]
+'WitnessIdentity.witness_stabilizer_exact' depends on axioms: [propext, Quot.sound]
+PASS  1.5s
+
+八阶上界/Progression.lean  sha256=8a9f1a10aac59d4ee3db11b204e8b36ef3382f3acf9a2d80ba7e096739bc2045
+'highPlanesContainProgression' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  28.8s
+
+八阶上界/CubeReduction.lean  sha256=4d16d9eec4514878d08b1fbc10747e23a92567e282b7eb3f87ebf8bc9219772c
+'CubeReduction.cube_le_128' depends on axioms: [propext, Quot.sound]
+'CubeReduction.cube117_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeReduction.projection_iff' depends on axioms: [propext, Quot.sound]
+'CubeReduction.integer_projection' depends on axioms: [propext]
+PASS  2.9s
+
+薄层延拓/Extension78.lean  sha256=c531348568cfc97a62e0ea62fea73d4666b58c541728ba323eef960b79072f57
+'Grid.SlabExtension.attained_60_and_18' depends on axioms: [propext, Quot.sound]
+PASS  10.1s
+
+All 12 proof files passed.
+SlabSAT63/SATBridge.lean.in  sha256=4c78c579ef14f60aa0933beb47b955102344dce477b65bcbcc90a2cc872f4e28
+SlabSAT63/SATProof.lean.in  sha256=f3b2d001bf583f9a3195b489f85b5998cd7468db73a16463fabb8abc936b74fd
+SlabSAT63/SATRules.lean.in  sha256=2cf681432e49975fade74210bd4c813485bf0f90fa10710683e681e6e0b19be1
+The LRAT driver was rerun after correcting its relative source path. Output from the corrected driver follows.
+Generating an LRAT proof for 6,040 clauses with CaDiCaL.
+Checking the geometric clauses and LRAT proof with Lean.
+'Grid.SlabUpper.slab_upper_63' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Verified the unconditional bound 63 in 16.9s.
+
+Additional Lean module checked from the release source
+薄层延拓/ExtGeometry.lean  sha256=87b75ecfcaeb4c481d0da2ca59196ecb9113597827648c367f5fede7a0b61e14
+'Ext18.exterior_count' depends on axioms: [propext, Quot.sound]
+PASS  0.500s
+
+薄层延拓/ExtBranch.lean  sha256=c5a072f0638bc4ba9e4acd34695db4b40f6ffd078b7f21d3d0a4474d5d08dbfa
+'Ext18.slabCheck_sound' depends on axioms: [propext, Quot.sound]
+PASS  0.563s
+
+薄层延拓/ExtCases.lean  sha256=5492d3da90ca3a72db18d4b7a8f5f6cbb3fbfb3907425fc55ec8eed16cafc53e
+'Ext18.representative_sizes' depends on axioms: [propext]
+'Ext18.all_exterior_checks' depends on axioms: [propext, Lean.ofReduceBool]
+'Ext18.fixed_interiors_exterior_le_eighteen' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+PASS  192.6249811s
+
+Verified 15 Lean source modules and 3 generated LRAT proof source modules.
+
+C census compared with the exterior proof
+All 12 labelled four-mask rows match exactly.
+Catalogue source: fresh EXPORT_SLAB_MASKS C census, all 8 shards completed all 19 profiles.
+C census 73.703 seconds (8 concurrent shards).
+
+Integer cross-product witness checks
+8x8x4: 60 distinct points in bounds; checked 34220 triples.
+8x8x8 (60+18): 78 distinct points in bounds; checked 76076 triples.
+8x8x8 (Kudriashov): 94 distinct points in bounds; checked 134044 triples.
+12x12x12 (full symmetry): 176 distinct points in bounds; checked 893200 triples.
+12x12x12: 194 distinct points in bounds; checked 1198144 triples.
+Preserving cube symmetries of the 194 points: [0, 7, 9, 14, 16, 23, 25, 30, 34, 37, 42, 45]
+
+Independent full-symmetry enumeration
+Feasible invariant point sets: 5903
+Maximum: 176 Number of maximizers: 1
+Orbit representatives: ((0, 0, 3), (0, 1, 1), (0, 4, 5), (1, 2, 5), (1, 3, 3), (2, 2, 2))
+
+Four-layer exclusion
+Verified all 34220 triples of the 60-point witness.
+Planar catalogs: 79968 with 15, 380 with 16, 57 full-board symmetry representatives.
+levels (13,16,16,16): 0 compatible triples, extension absent
+levels (14,15,16,16): 28 compatible triples, extension absent
+levels (14,16,15,16): 23 compatible triples, extension absent
+levels (14,16,16,15): 10 compatible triples, extension absent
+levels (15,14,16,16): 250768 compatible triples, extension absent
+levels (15,15,15,16): 42297 compatible triples, extension absent
+levels (15,15,16,15): 42297 compatible triples, extension absent
+levels (15,16,14,16): 338282 compatible triples, extension absent
+levels (16,13,16,16): 941 compatible triples, extension absent
+levels (16,14,15,16): 362372 compatible triples, extension absent
+All ten profiles excluded. Maximum in the 8 x 8 x 4 slab: 60.
+
+Separate four-layer checker with a positive control
+(13, 16, 16, 16) 1320 16 16 16 13 size15=79968 size16=380 representatives=57 pairs=21660 admissibleTriples=0 extendible=0
+(14, 15, 16, 16) 2310 16 16 15 14 size15=79968 size16=380 representatives=57 pairs=21660 admissibleTriples=28 extendible=0
+(14, 16, 15, 16) 1320 16 16 15 14 size15=79968 size16=380 representatives=57 pairs=21660 admissibleTriples=23 extendible=0
+(14, 16, 16, 15) 1230 16 16 15 14 size15=79968 size16=380 representatives=57 pairs=21660 admissibleTriples=10 extendible=0
+(15, 14, 16, 16) 2301 16 16 15 14 size15=79968 size16=380 representatives=57 pairs=21660 admissibleTriples=250768 extendible=0
+(15, 15, 15, 16) 3120 16 15 15 15 size15=79968 size16=380 representatives=57 pairs=4558176 admissibleTriples=42297 extendible=0
+(15, 15, 16, 15) 2013 16 15 15 15 size15=79968 size16=380 representatives=57 pairs=4558176 admissibleTriples=42297 extendible=0
+(15, 16, 14, 16) 1302 16 16 15 14 size15=79968 size16=380 representatives=57 pairs=21660 admissibleTriples=338282 extendible=0
+(16, 13, 16, 16) 0321 16 16 16 13 size15=79968 size16=380 representatives=57 pairs=21660 admissibleTriples=941 extendible=0
+(16, 14, 15, 16) 0321 16 16 15 14 size15=79968 size16=380 representatives=57 pairs=21660 admissibleTriples=362372 extendible=0
+Size-60 positive control 0321 16 16 15 13 size15=79968 size16=380 representatives=57 pairs=21660 admissibleTriples=362372 extendible=1
+
+Full cube target 117
+UTC start 2026-12-02T20:33:36.6030721Z
+Parallel height order 012 addresses 56 height sets.
+All 10,015 orbits covered, visited/remaining for each depth 3..5: [124884522, 6287353, 462009837, 0, 0, 0]
+All 56 choices of 5 high planes covered.
+Planar slices: {15: 79968, 16: 380}
+(0, 0, 0) compatible 19021 residual 17334
+(0, 0, 1) compatible 5111 residual 1806
+(0, 0, 2) compatible 3443 residual 306
+(0, 0, 3) compatible 977 residual 0
+(0, 1, 1) compatible 3167 residual 204
+(0, 1, 2) compatible 1369 residual 5
+(0, 1, 3) compatible 534 residual 0
+(0, 2, 2) compatible 1928 residual 1
+(0, 2, 3) compatible 476 residual 0
+(0, 3, 3) compatible 439 residual 0
+(1, 1, 1) compatible 3268 residual 12
+(1, 1, 2) compatible 1938 residual 0
+(1, 1, 3) compatible 1067 residual 0
+(1, 2, 2) compatible 1642 residual 0
+(1, 2, 3) compatible 586 residual 0
+(1, 3, 3) compatible 424 residual 0
+(2, 2, 2) compatible 2190 residual 0
+(2, 2, 3) compatible 832 residual 0
+(2, 3, 3) compatible 370 residual 0
+(3, 3, 3) compatible 593 residual 0
+Total compatible: 49375
+Cases requiring a further slice: 19668
+Branch counts by depth: {0: 19668, 1: 16}
+All cases with a full plane in every orientation are closed for target 117
+Both alternatives excluded. A399138(8) <= 116.
+UTC finish 2026-12-02T20:35:32.8934558Z; elapsed 116.2903837s; exit 0
+
+Four-layer extension, capacity bound
+(12, 16, 16, 16) triples 0 slabs 0 exterior bound 0
+(13, 15, 16, 16) triples 28 slabs 0 exterior bound 0
+(13, 16, 15, 16) triples 23 slabs 0 exterior bound 0
+(13, 16, 16, 15) triples 10 slabs 0 exterior bound 0
+(14, 14, 16, 16) triples 4179 slabs 0 exterior bound 0
+(14, 15, 15, 16) triples 42297 slabs 0 exterior bound 0
+(14, 15, 16, 15) triples 14281 slabs 0 exterior bound 0
+(14, 16, 14, 16) triples 41926 slabs 0 exterior bound 0
+(14, 16, 15, 15) triples 42297 slabs 0 exterior bound 0
+(14, 16, 16, 14) triples 4179 slabs 0 exterior bound 0
+(15, 13, 16, 16) triples 250768 slabs 0 exterior bound 0
+(15, 14, 15, 16) triples 118524122 slabs 1 exterior bound 29
+(15, 14, 16, 15) triples 109638459 slabs 0 exterior bound 0
+(15, 15, 14, 16) triples 151183374 slabs 0 exterior bound 0
+(15, 15, 15, 15) triples 20814087 slabs 0 exterior bound 0
+(15, 16, 13, 16) triples 338282 slabs 0 exterior bound 0
+(16, 12, 16, 16) triples 941 slabs 0 exterior bound 0
+(16, 13, 15, 16) triples 362372 slabs 1 exterior bound 30
+(16, 14, 14, 16) triples 40175369 slabs 10 exterior bound 29
+All parts passed. A 60-point half permits at most 30 in the opposite half.
+Elapsed 74.8372374s; exit 0
+
+Four-layer extension, exact maximum
+12 labelled slab representatives. Both orientations of each are checked.
+ 1 reflected=0 maximum=16
+ 1 reflected=1 maximum=16
+ 2 reflected=0 maximum=17
+ 2 reflected=1 maximum=17
+ 3 reflected=0 maximum=16
+ 3 reflected=1 maximum=17
+ 4 reflected=0 maximum=17
+ 4 reflected=1 maximum=16
+ 5 reflected=0 maximum=16
+ 5 reflected=1 maximum=16
+ 6 reflected=0 maximum=17
+ 6 reflected=1 maximum=17
+ 7 reflected=0 maximum=18
+ 7 reflected=1 maximum=18
+ 8 reflected=0 maximum=16
+ 8 reflected=1 maximum=16
+ 9 reflected=0 maximum=16
+ 9 reflected=1 maximum=17
+10 reflected=0 maximum=18
+10 reflected=1 maximum=18
+11 reflected=0 maximum=17
+11 reflected=1 maximum=17
+12 reflected=0 maximum=16
+12 reflected=1 maximum=17
+Distribution of all orientation maxima: [(16, 10), (17, 10), (18, 4)]
+Maximum opposite-half extension: 18
+Attained with inner layer masks: (729885231545091120, 1732056823814427714, 4761501222983174424, 3495932687281168650)
+Outer points: [(0, 2, 4), (0, 7, 7), (1, 3, 7), (1, 4, 7), (1, 6, 6), (2, 3, 6), (3, 1, 4), (3, 2, 7), (3, 6, 7), (4, 1, 6), (4, 2, 4), (4, 6, 7), (5, 3, 7), (5, 5, 7), (6, 1, 7), (6, 5, 5), (7, 2, 7), (7, 5, 7)]
+Elapsed 83.0996289s; exit 0

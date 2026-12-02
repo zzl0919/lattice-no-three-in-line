@@ -1,0 +1,118 @@
+import SlabUpper
+
+namespace Grid.SlabUpper
+
+private theorem pair_order {α : Type} {a b : α} (ne : a ≠ b)
+    (ps : List α) (aMem : a ∈ ps) (bMem : b ∈ ps) :
+    [a,b].Sublist ps ∨ [b,a].Sublist ps := by
+  induction ps with
+  | nil => simp at aMem
+  | cons p ps ih =>
+    rcases List.mem_cons.mp aMem with e | ha
+    · subst p
+      have hb : b ∈ ps := (List.mem_cons.mp bMem).resolve_left (Ne.symm ne)
+      exact Or.inl ((List.singleton_sublist.mpr hb).cons₂ _)
+    · rcases List.mem_cons.mp bMem with e | hb
+      · subst p
+        exact Or.inr ((List.singleton_sublist.mpr ha).cons₂ _)
+      · exact (ih ha hb).imp (fun h => h.cons _) (fun h => h.cons _)
+
+private theorem last_swap (a b c : Point) :
+    collinear a b c = collinear a c b := by
+  apply Bool.eq_iff_iff.mpr
+  simp only [collinear, Bool.and_eq_true, beq_iff_eq, Int.sub_mul, Int.mul_sub]
+  simp only [Int.mul_comm,Int.mul_left_comm,Int.mul_assoc]
+  omega
+
+private theorem first_swap (a b c : Point) :
+    collinear a b c = collinear b a c := by
+  apply Bool.eq_iff_iff.mpr
+  simp only [collinear, Bool.and_eq_true, beq_iff_eq, Int.sub_mul, Int.mul_sub]
+  simp only [Int.mul_comm,Int.mul_left_comm,Int.mul_assoc]
+  omega
+
+theorem clear_members {a b c : Point} (ab : a ≠ b) (bc : b ≠ c) (ac : a ≠ c)
+    (ps : List Point) (good : Clear ps) (am : a ∈ ps) (bm : b ∈ ps) (cm : c ∈ ps) :
+    collinear a b c = false := by
+  induction ps with
+  | nil => simp at am
+  | cons p ps ih =>
+    have first (u v w : Point) (h : u = p) (vMem : v ∈ ps) (wMem : w ∈ ps) (vw : v ≠ w) :
+        collinear u v w = false := by
+      subst u
+      rcases pair_order vw ps vMem wMem with s | s
+      · exact good p v w (s.cons₂ _)
+      · rw [last_swap]
+        exact good p w v (s.cons₂ _)
+    rcases List.mem_cons.mp am with e | ax
+    · subst p
+      exact first a b c rfl ((List.mem_cons.mp bm).resolve_left (Ne.symm ab))
+        ((List.mem_cons.mp cm).resolve_left (Ne.symm ac)) bc
+    · rcases List.mem_cons.mp bm with e | bx
+      · subst p
+        rw [first_swap]
+        exact first b a c rfl ax ((List.mem_cons.mp cm).resolve_left (Ne.symm bc)) ac
+      · rcases List.mem_cons.mp cm with e | cx
+        · subst p
+          rw [last_swap,first_swap]
+          exact first c a b rfl ax bx ab
+        · exact ih (fun a b c s => good a b c (s.cons _)) ax bx cx
+
+/-- Equality in the sum of fiber capacities forces equality in every fiber. -/
+theorem counts_exact (xs : List α) (v : α → Int) (n cap : Nat)
+    (sum : counts xs v n = n*cap) (upper : ∀ i < n, countAt xs v i ≤ cap) :
+    ∀ i < n, countAt xs v i = cap := by
+  induction n with
+  | zero => intro i hi; omega
+  | succ n ih =>
+    have last := upper n (by omega)
+    have prefixCap := count_le xs v n cap (fun i hi => upper i (by omega))
+    simp only [counts,Nat.succ_mul] at sum
+    intro i hi
+    by_cases e : i=n
+    · subst i; omega
+    · exact ih (by omega) (fun j hj => upper j (by omega)) i (by omega)
+
+def axis (xaxis : Bool) (p : Point) : Int := if xaxis then p.x else p.y
+
+def row (ps : List Point) (side : Bool) (z r : Nat) : List Point :=
+  (atHeight ps z).filter fun p => axis side p == (r:Int)
+
+private theorem row_cap (xs : List Point) (side : Bool) (clear : Clear xs) (i z : Int)
+    (points : ∀ p ∈ xs, axis side p = i ∧ p.z = z) : xs.length ≤ 2 := by
+  match xs with
+  | [] | [_] | [_,_] => simp
+  | a::b::c::rest =>
+    have ha := points a (by simp)
+    have hb := points b (by simp)
+    have hc := points c (by simp)
+    have bad := clear a b c (by simp)
+    cases side <;> simp [axis] at ha hb hc <;>
+      simp [collinear,ha.1,ha.2,hb.1,hb.2,hc.1,hc.2] at bad
+
+theorem every_row_has_two (ps : List Point) (box : ∀ p ∈ ps, inBox 8 8 4 p = true)
+    (clear : Clear ps) (len : ps.length = 64) (side : Bool)
+    (z r : Nat) (hz : z < 4) (hr : r < 8) : (row ps side z r).length = 2 := by
+  have zsum := count_sum ps Point.z 4 (by
+    intro p hp; have h := box p hp; simp [inBox] at h; omega)
+  have layerlen : (atHeight ps z).length = 16 := counts_exact ps Point.z 4 16
+    (by omega) (fun j _ => layer_bound ps clear box j) z hz
+  let layer := atHeight ps z
+  have toPs : layer.Sublist ps := List.filter_sublist
+  have s := count_sum layer (axis side) 8 (by
+    intro p hp; have h := box p (toPs.subset hp)
+    simp [inBox] at h
+    cases side <;> simp [axis] <;> omega)
+  apply counts_exact layer (axis side) 8 2 (by change counts layer (axis side) 8 = 16; rw [s]; exact layerlen) _ r hr
+  intro j hj
+  let rr := row ps side z j
+  have toLayer : rr.Sublist layer := List.filter_sublist
+  apply row_cap rr side (fun a b c h => clear a b c ((h.trans toLayer).trans toPs)) j z
+  intro p hp
+  have h := List.mem_filter.mp hp
+  have hh := List.mem_filter.mp h.1
+  exact ⟨beq_iff_eq.mp h.2, beq_iff_eq.mp hh.2⟩
+
+end Grid.SlabUpper
+
+

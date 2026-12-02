@@ -1,0 +1,30 @@
+12 labelled slab representatives. Both orientations of each are checked.
+ 1 reflected=0 maximum=16
+ 1 reflected=1 maximum=16
+ 2 reflected=0 maximum=17
+ 2 reflected=1 maximum=17
+ 3 reflected=0 maximum=16
+ 3 reflected=1 maximum=17
+ 4 reflected=0 maximum=17
+ 4 reflected=1 maximum=16
+ 5 reflected=0 maximum=16
+ 5 reflected=1 maximum=16
+ 6 reflected=0 maximum=17
+ 6 reflected=1 maximum=17
+ 7 reflected=0 maximum=18
+ 7 reflected=1 maximum=18
+ 8 reflected=0 maximum=16
+ 8 reflected=1 maximum=16
+ 9 reflected=0 maximum=16
+ 9 reflected=1 maximum=17
+10 reflected=0 maximum=18
+10 reflected=1 maximum=18
+11 reflected=0 maximum=17
+11 reflected=1 maximum=17
+12 reflected=0 maximum=16
+12 reflected=1 maximum=17
+Distribution of all orientation maxima: [(16, 10), (17, 10), (18, 4)]
+Maximum opposite-half extension: 18
+Attained with inner layer masks: (729885231545091120, 1732056823814427714, 4761501222983174424, 3495932687281168650)
+Outer points: [(0, 2, 4), (0, 7, 7), (1, 3, 7), (1, 4, 7), (1, 6, 6), (2, 3, 6), (3, 1, 4), (3, 2, 7), (3, 6, 7), (4, 1, 6), (4, 2, 4), (4, 6, 7), (5, 3, 7), (5, 5, 7), (6, 1, 7), (6, 5, 5), (7, 2, 7), (7, 5, 7)]
+Elapsed 83.0996289s; exit 0

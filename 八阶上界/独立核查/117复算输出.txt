@@ -1,0 +1,31 @@
+UTC start 2026-12-02T20:33:36.6030721Z
+Parallel height order 012 addresses 56 height sets.
+All 10,015 orbits covered, visited/remaining for each depth 3..5: [124884522, 6287353, 462009837, 0, 0, 0]
+All 56 choices of 5 high planes covered.
+Planar slices: {15: 79968, 16: 380}
+(0, 0, 0) compatible 19021 residual 17334
+(0, 0, 1) compatible 5111 residual 1806
+(0, 0, 2) compatible 3443 residual 306
+(0, 0, 3) compatible 977 residual 0
+(0, 1, 1) compatible 3167 residual 204
+(0, 1, 2) compatible 1369 residual 5
+(0, 1, 3) compatible 534 residual 0
+(0, 2, 2) compatible 1928 residual 1
+(0, 2, 3) compatible 476 residual 0
+(0, 3, 3) compatible 439 residual 0
+(1, 1, 1) compatible 3268 residual 12
+(1, 1, 2) compatible 1938 residual 0
+(1, 1, 3) compatible 1067 residual 0
+(1, 2, 2) compatible 1642 residual 0
+(1, 2, 3) compatible 586 residual 0
+(1, 3, 3) compatible 424 residual 0
+(2, 2, 2) compatible 2190 residual 0
+(2, 2, 3) compatible 832 residual 0
+(2, 3, 3) compatible 370 residual 0
+(3, 3, 3) compatible 593 residual 0
+Total compatible: 49375
+Cases requiring a further slice: 19668
+Branch counts by depth: {0: 19668, 1: 16}
+All cases with a full plane in every orientation are closed for target 117
+Both alternatives excluded. A399138(8) <= 116.
+UTC finish 2026-12-02T20:35:32.8934558Z; elapsed 116.2903837s; exit 0

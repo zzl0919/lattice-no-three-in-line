@@ -1,0 +1,5 @@
+C integer cross products: every 1376256 distinct-height directed projection verified.
+Produced all 130816 full-cube pair masks and verified all 64 transpose basis vectors.
+Python primitive-direction table equals direct integer cross products on all 130816 cube pairs.
+All 512 anchor-plane triples belong to the 20 claimed symmetry classes.
+All 56 five-height sets contain one of the 12 progressions, and the six representatives preserve middle/right/left order.
