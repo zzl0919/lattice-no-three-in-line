@@ -1,0 +1,12 @@
+import SlabLRAT61
+
+namespace Grid.SlabUpper.Cert61
+
+def f@ID@ := parseDIMACS (include_str "@ID@.cnf")
+
+private def cert@ID@ := readSlabLRAT "@ID@.lrat"
+
+theorem u@ID@ : f@ID@.Unsat :=
+  checked_sound cert@ID@ f@ID@ (by native_decide)
+
+end Grid.SlabUpper.Cert61

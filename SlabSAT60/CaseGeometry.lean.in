@@ -1,0 +1,13 @@
+import SlabCertificate61
+import P@ID@
+
+namespace Grid.SlabUpper.Cert61
+
+private def r@ID@ := readRules (include_str "@ID@.rules")
+
+theorem e@ID@ : ExcludedProfile (@PROFILE@) :=
+  excluded_of_certificate _ r@ID@ f@ID@ (by native_decide) (by native_decide) u@ID@
+
+#print axioms e@ID@
+
+end Grid.SlabUpper.Cert61

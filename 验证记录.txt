@@ -1,5 +1,29 @@
 Finite lattice no-three-in-line computations. Verification on 3 December 2026 (UTC+8).
 
+Exact slab update, 3 December 2026. Lean 4.19.0 (6caaee842e94), x86_64 Windows.
+Replay from the repository root: python SlabSAT60/verify_61.py
+The box is {0,...,7} x {0,...,7} x {0,...,3}; collinearity is Euclidean.
+The named case theorems concern actual point sets after applying the geometry-to-CNF proof.
+
+Lean case theorem   Layer sizes   LRAT checks
+e13161616           13 16 16 16   direct PASS
+e14151616           14 15 16 16   direct PASS
+e14161516           14 16 15 16   direct PASS
+e14161615           14 16 16 15   direct PASS
+e15141616           15 14 16 16   direct PASS
+e15151516           15 15 15 16   catalogue coverage + 57/57 anchored refutations PASS
+e15151615           15 15 16 15   catalogue coverage + 57/57 anchored refutations PASS
+e15161416           15 16 14 16   direct PASS
+e16131616           16 13 16 16   direct PASS
+e16141516           16 14 15 16   catalogue coverage + 57/57 anchored refutations PASS
+
+The catalogue contains 380 labelled masks. The 57 representatives cover the catalogue
+under square symmetries. Both the orbit coverage and the geometric use of symmetry passed.
+'Grid.SlabUpper.cases61_excluded' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Grid.SlabUpper.slab_exact_60' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+The lower witness and the universal upper bound are combined in SlabSAT60/SlabExact60.lean.
+The remaining sections record the earlier project checks, including the shorter bound of 63.
+
 Lean 4.19.0
 Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
 

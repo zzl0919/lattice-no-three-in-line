@@ -4,6 +4,7 @@ import hashlib
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -13,17 +14,28 @@ import time
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--lean", default="lean", help="path to the Lean executable")
+    parser.add_argument("--jobs", type=int, default=2, help="parallel checks for the exact slab bound")
     args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error("--jobs must be positive")
+    binary = shutil.which(args.lean)
+    if not binary:
+        parser.error(f"Cannot locate Lean at {args.lean}")
+    prefix = subprocess.check_output([binary, "--print-prefix"], text=True).strip()
+    lean = str(Path(prefix) / "bin" / ("lean.exe" if os.name == "nt" else "lean"))
     folder = Path(__file__).resolve().parent
-    version = subprocess.check_output([args.lean, "--version"], text=True).strip()
+    version = subprocess.check_output([lean, "--version"], text=True).strip()
     print(version, flush=True)
     if "version 4.19.0," not in version:
         sys.exit("This release was tested with Lean 4.19.0.")
-    files = sorted(folder.rglob("*.lean"))
+    exact = folder / "SlabSAT60"
+    files = sorted(file for file in folder.rglob("*.lean") if exact not in file.parents)
     if not files:
         sys.exit("No proof files found.")
     with tempfile.TemporaryDirectory() as directory:
-        check_files(files, folder, args.lean, Path(directory))
+        check_files(files, folder, lean, Path(directory))
+    subprocess.run([sys.executable, str(exact / "verify_61.py"), "--lean", lean,
+                    "--jobs", str(args.jobs)], check=True)
 
 
 def check_files(files, folder, lean, cache):
